@@ -23,7 +23,7 @@ typing_extensions==4.16.0
 pyparsing==3.3.3
 
 certifi==2026.11.20  # requests
-idna==3.20  # requests
+idna==3.21  # requests
 charset_normalizer==3.5.3  # requests
 urllib3==2.8.0  # requests
 requests==2.34.2  # pylti1p3
