@@ -1,7 +1,7 @@
 from hashlib import sha1
 
 from django.utils.encoding import force_bytes
-from nameparser import HumanName
+import nameparser
 from pylti.common import LTIException
 from django.contrib.auth import get_user_model
 
@@ -18,9 +18,9 @@ class LTIBackend(object):
         if username_field != 'email':
             user.email = lti.user_email(request) or ''
 
-        name = HumanName(lti.user_fullname(request))
-        user.first_name = name.first[:30]
-        user.last_name = name.last[:30]
+        name = nameparser.parse(lti.user_fullname(request))
+        user.first_name = name.given[:30]
+        user.last_name = name.family[:30]
 
         user.save()
         return user

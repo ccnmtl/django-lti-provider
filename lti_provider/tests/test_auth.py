@@ -32,12 +32,12 @@ class LTIBackendTest(TestCase):
     def test_create_user_no_full_name(self):
         self.request.session.pop('lis_person_name_full')
         user = self.backend.create_user(self.request, self.lti, '12345')
-        self.assertEqual(user.get_full_name(), 'student')
+        self.assertEqual(user.get_full_name(), '')
 
     def test_create_user_empty_full_name(self):
         self.request.session['lis_person_name_full'] = ''
         user = self.backend.create_user(self.request, self.lti, '12345')
-        self.assertEqual(user.get_full_name(), 'student')
+        self.assertEqual(user.get_full_name(), '')
 
     def test_create_user_long_name(self):
         self.request.session['lis_person_name_full'] = (
