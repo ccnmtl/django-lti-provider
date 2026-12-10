@@ -1,4 +1,4 @@
-# Copyright (c) 2007-2024, Columbia University Center for Teaching And Learning (CTL)
+# Copyright (c) 2007-2026, Columbia University Center for Teaching And Learning (CTL)
 # All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without
@@ -27,7 +27,7 @@ from setuptools import setup
 
 setup(
     name="django-lti-provider",
-    version="1.1.0",
+    version="1.1.1",
     author="Susan Dreher",
     author_email="ctl-dev@columbia.edu",
     url="https://github.com/ccnmtl/django-lti-provider",
